@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* ─── Semantic color tokens ─────────────────────────────────────────────── */
+
+:root,
+[data-theme="light"] {
+  --color-bg:             #f9fafb;
+  --color-bg-subtle:      #f3f4f6;
+  --color-surface:        #ffffff;
+  --color-border:         #e5e7eb;
+  --color-text:           #111827;
+  --color-muted:          #6b7280;
+  --color-accent:         #4f46e5;
+  --color-accent-hover:   #4338ca;
+  --color-accent-surface: #eef2ff;
+  --color-accent-text:    #ffffff;
+  --color-danger:         #ef4444;
+  --color-danger-hover:   #dc2626;
+  --color-danger-surface: #fef2f2;
+  --color-star:           #d97706;
+}
+
+[data-theme="dark"] {
+  --color-bg:             #0f172a;
+  --color-bg-subtle:      #1e293b;
+  --color-surface:        #1e293b;
+  --color-border:         #334155;
+  --color-text:           #f1f5f9;
+  --color-muted:          #94a3b8;
+  --color-accent:         #818cf8;
+  --color-accent-hover:   #6366f1;
+  --color-accent-surface: #1e1b4b;
+  --color-accent-text:    #ffffff;
+  --color-danger:         #f87171;
+  --color-danger-hover:   #ef4444;
+  --color-danger-surface: #450a0a;
+  --color-star:           #fbbf24;
+}
+
+/* Deuteranopia-safe: warm cream background, blue + orange accent palette */
+[data-theme="colorblind"] {
+  --color-bg:             #faf6ee;
+  --color-bg-subtle:      #f0e9da;
+  --color-surface:        #fffdf8;
+  --color-border:         #cfc0a8;
+  --color-text:           #1a1100;
+  --color-muted:          #6b5a3e;
+  --color-accent:         #0072b2;
+  --color-accent-hover:   #005a8e;
+  --color-accent-surface: #ddeef8;
+  --color-accent-text:    #ffffff;
+  --color-danger:         #d55e00;
+  --color-danger-hover:   #b84f00;
+  --color-danger-surface: #fdecd8;
+  --color-star:           #e69f00;
+}
+
+/* ─── Map tokens to Tailwind utilities ──────────────────────────────────── */
+
+@theme inline {
+  --color-bg:             var(--color-bg);
+  --color-bg-subtle:      var(--color-bg-subtle);
+  --color-surface:        var(--color-surface);
+  --color-border:         var(--color-border);
+  --color-text:           var(--color-text);
+  --color-muted:          var(--color-muted);
+  --color-accent:         var(--color-accent);
+  --color-accent-hover:   var(--color-accent-hover);
+  --color-accent-surface: var(--color-accent-surface);
+  --color-accent-text:    var(--color-accent-text);
+  --color-danger:         var(--color-danger);
+  --color-danger-hover:   var(--color-danger-hover);
+  --color-danger-surface: var(--color-danger-surface);
+  --color-star:           var(--color-star);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
